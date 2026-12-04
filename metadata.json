@@ -1,0 +1,6 @@
+{
+  "name": "FacultyDesk",
+  "description": "Unified university lecturer assistant with RAG vector retrieval and automated course workflow tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
