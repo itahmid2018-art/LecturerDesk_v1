@@ -45,15 +45,27 @@ A full-stack university lecturer workbench that pairs a persistent Retrieval-Aug
 ### Prerequisites
 - Node.js 22+ (or Node.js 20 LTS)
 - npm
-- A valid Gemini API key
+- A valid Gemini API key (see below)
 
-### 1. Install Dependencies
+### 1. Get Your Own Gemini API Key (For Testers)
+Each tester needs a personal Gemini API key to run PDF extraction, vector embeddings (`gemini-embedding-2`), and workflow generation (`gemini-4-hydrogen`):
+
+1. Open **Google AI Studio**: [https://aistudio.google.com/](https://aistudio.google.com/) and sign in with your Google account.
+2. Go directly to the **API Keys** page at [https://aistudio.google.com/apikey](https://aistudio.google.com/apikey) (or click **Get API key** in the left navigation).
+3. Click **Create API key**.
+4. Choose an existing Google Cloud project or let AI Studio create a new project for you.
+5. Copy the generated key immediately and keep it private (never commit `.env` or paste keys into public issues; `.gitignore` already excludes `.env*`).
+6. If you run into quota limits or want to restrict your key, check the official guide: [https://ai.google.dev/gemini-api/docs/api-key](https://ai.google.dev/gemini-api/docs/api-key).
+
+> **Testing inside Google AI Studio Preview?** Instead of editing `.env`, open **Settings > Secrets** in the AI Studio UI and set `GEMINI_API_KEY` there.
+
+### 2. Install Dependencies
 ```bash
 npm install
 ```
 
-### 2. Configure Environment Variables
-Copy `.env.example` to `.env` and add your Gemini API key:
+### 3. Configure Environment Variables
+Copy `.env.example` to `.env` and paste your Gemini API key:
 ```bash
 cp .env.example .env
 ```
@@ -64,13 +76,13 @@ GEMINI_API_KEY="your-actual-gemini-api-key"
 APP_URL="http://localhost:3000"
 ```
 
-### 3. Start the Development Server
+### 4. Start the Development Server
 ```bash
 npm run dev
 ```
 This starts Express with Vite middleware on `http://localhost:3000`. All course data and vector embeddings persist locally to `.data/faculty-desk-db.json`.
 
-### 4. Production Build & Run
+### 5. Production Build & Run
 ```bash
 npm run build
 NODE_ENV=production npm start
